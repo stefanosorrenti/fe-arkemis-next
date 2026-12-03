@@ -13,7 +13,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 
-export default function AppTable({ students, role }) {
+export default function AppTable({ students, role, onUpdated }) {
   const [selectedStudent, setSelectedStudent] = useState(null);
 
   return (
@@ -42,7 +42,7 @@ export default function AppTable({ students, role }) {
                   <Button variant="outline" onClick={() => setSelectedStudent(student)}>
                     Dettaglio
                   </Button>
-                  {role === "educator" && <AppEditStudentModal student={student} />}
+                  {role === "educator" && <AppEditStudentModal student={student} onUpdated={onUpdated} />}
                 </div>
               </TableCell>
             </TableRow>

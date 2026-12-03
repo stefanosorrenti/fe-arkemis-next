@@ -113,7 +113,11 @@ export default function StudentsPage() {
       ) : students.length === 0 ? (
         <p>Nessun ragazzo trovato con questi criteri.</p>
       ) : (
-        <AppTable students={students} role={role} />
+        <AppTable
+          students={students}
+          role={role}
+          onUpdated={() => setReload((currentData) => currentData + 1)}
+        />
       )}
 
       <div className="mt-4 flex items-center gap-4">

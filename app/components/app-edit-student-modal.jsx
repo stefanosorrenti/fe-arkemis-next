@@ -14,7 +14,10 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 
-export default function AppEditStudentModal({ student }) {
+export default function AppEditStudentModal({ student, onUpdated }) {
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
   const [educators, setEducators] = useState([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -40,22 +43,63 @@ export default function AppEditStudentModal({ student }) {
       .finally(() => setLoading(false));
   }
 
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (saving || loading) return;
+
+    const formData = new FormData(event.currentTarget);
+    const data = {
+      first_name: formData.get("first_name").trim(),
+      last_name: formData.get("last_name").trim(),
+      study_track: formData.get("study_track").trim(),
+      school_class: formData.get("school_class").trim(),
+      educator_id: Number(formData.get("educator_id")),
+    };
+
+    const token = sessionStorage.getItem("access_token");
+    setSaving(true);
+    setSaveMessage("");
+
+    api.patch(`/students/${student.id}`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Expected-Version": student.version,
+      },
+      timeout: 15000,
+    })
+      .then(() => {
+        setOpen(false);
+        onUpdated();
+      })
+      .catch((error) => {
+        const detail = error.response?.data?.detail;
+        setSaveMessage(typeof detail === "string"
+          ? detail
+          : "Salvataggio non confermato. Verifica l'elenco prima di riprovare.");
+      })
+      .finally(() => setSaving(false));
+  }
+
   return (
-    <Dialog onOpenChange={(open) => {
-      if (open) {
+    <Dialog open={open} onOpenChange={(nextOpen) => {
+      if (saving) return;
+      setOpen(nextOpen);
+      if (nextOpen) {
+        setSaveMessage("");
         setEducators([]);
         setTotal(0);
         loadEducators(0);
       }
     }}>
       <DialogTrigger render={<Button variant="outline" disabled={loading} />}>Modifica</DialogTrigger>
-      <DialogContent>
+      <DialogContent showCloseButton={!saving}>
         <DialogHeader>
           <DialogTitle>Modifica ragazzo</DialogTitle>
           <DialogDescription>Aggiorna i dati del ragazzo selezionato.</DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-4" onSubmit={(event) => event.preventDefault()}>
+        <form onSubmit={handleSubmit} aria-busy={saving}>
+          <fieldset disabled={saving} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor={`edit-first-name-${student.id}`}>Nome</label>
             <Input
@@ -138,13 +182,17 @@ export default function AppEditStudentModal({ student }) {
             )}
           </div>
 
+          {saveMessage && <p role="alert">{saveMessage}</p>}
+
           <div className="flex justify-end gap-2">
             <DialogClose render={<Button type="button" variant="outline" />}>
               Annulla
             </DialogClose>
-            {/* Da abilitare dopo il collegamento delle API. */}
-            <Button type="submit" disabled>Salva modifiche</Button>
+            <Button type="submit" disabled={saving || loading}>
+              {saving ? "Salvataggio…" : "Salva modifiche"}
+            </Button>
           </div>
+          </fieldset>
         </form>
       </DialogContent>
     </Dialog>
