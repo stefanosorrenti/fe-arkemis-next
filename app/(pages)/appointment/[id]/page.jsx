@@ -23,6 +23,9 @@ export default function AppointmentDetailPage() {
   const [message, setMessage] = useState("");
   const [role, setRole] = useState(null);
   const [roleMessage, setRoleMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [reload, setReload] = useState(0);
 
   const canRecordAttendance = role === "educator" &&
     appointment?.status === "scheduled" &&
@@ -54,7 +57,46 @@ export default function AppointmentDetailPage() {
         setMessage(typeof detail === "string" ? detail : "Impossibile caricare l'appuntamento.");
       })
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, reload]);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (saving || loading || !canRecordAttendance) return;
+
+    const formData = new FormData(event.currentTarget);
+    const attendances = appointment.participants.map((participant) => ({
+      student_id: participant.student_id,
+      status: formData.get(`attendance-${participant.student_id}`),
+    }));
+
+    if (attendances.some((attendance) => attendance.status !== "present" && attendance.status !== "absent")) {
+      setSaveMessage("Seleziona presente o assente per tutti i partecipanti.");
+      return;
+    }
+
+    const token = sessionStorage.getItem("access_token");
+    setSaving(true);
+    setSaveMessage("");
+
+    api.put(`/appointments/${appointment.id}/outcome`, { attendances }, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Expected-Version": appointment.version,
+      },
+      timeout: 15000,
+    })
+      .then(() => {
+        setLoading(true);
+        setReload((currentData) => currentData + 1);
+      })
+      .catch((error) => {
+        const detail = error.response?.data?.detail;
+        setSaveMessage(typeof detail === "string"
+          ? detail
+          : "Salvataggio non confermato. Ricarica il dettaglio prima di riprovare.");
+      })
+      .finally(() => setSaving(false));
+  }
 
   return (
     <>
@@ -82,47 +124,53 @@ export default function AppointmentDetailPage() {
             <dd>{appointmentStatuses[appointment.status]}</dd>
           </dl>
           <h2 className="mb-2 font-medium">Partecipanti</h2>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Nome e cognome</TableHead>
-                <TableHead>Presenza</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {appointment.participants.map((participant) => (
-                <TableRow key={participant.student_id}>
-                  <TableCell>{participant.first_name} {participant.last_name}</TableCell>
-                  <TableCell>
-                    {canRecordAttendance ? (
-                      <select
-                        key={`${appointment.id}-${participant.student_id}`}
-                        name={`attendance-${participant.student_id}`}
-                        aria-label={`Presenza di ${participant.first_name} ${participant.last_name}`}
-                        defaultValue=""
-                        required
-                        className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
-                      >
-                        <option value="" disabled>Seleziona presenza</option>
-                        <option value="present">Presente</option>
-                        <option value="absent">Assente</option>
-                      </select>
-                    ) : (
-                      participant.attendance === "present" ? "Presente" :
-                        participant.attendance === "absent" ? "Assente" : "Non registrata"
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {canRecordAttendance && (
-            <div className="mt-4 space-y-3">
-              <p>Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
-              {/* Il collegamento alla PUT verrà aggiunto nel prossimo passo. */}
-              <Button type="button" disabled>Salva presenze</Button>
-            </div>
-          )}
+          <form onSubmit={handleSubmit} aria-busy={saving}>
+            <fieldset disabled={saving}>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Nome e cognome</TableHead>
+                    <TableHead>Presenza</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {appointment.participants.map((participant) => (
+                    <TableRow key={participant.student_id}>
+                      <TableCell>{participant.first_name} {participant.last_name}</TableCell>
+                      <TableCell>
+                        {canRecordAttendance ? (
+                          <select
+                            key={`${appointment.id}-${participant.student_id}`}
+                            name={`attendance-${participant.student_id}`}
+                            aria-label={`Presenza di ${participant.first_name} ${participant.last_name}`}
+                            defaultValue=""
+                            required
+                            className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
+                          >
+                            <option value="" disabled>Seleziona presenza</option>
+                            <option value="present">Presente</option>
+                            <option value="absent">Assente</option>
+                          </select>
+                        ) : (
+                          participant.attendance === "present" ? "Presente" :
+                            participant.attendance === "absent" ? "Assente" : "Non registrata"
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {canRecordAttendance && (
+                <div className="mt-4 space-y-3">
+                  <p>Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
+                  {saveMessage && <p role="alert">{saveMessage}</p>}
+                  <Button type="submit" disabled={saving}>
+                    {saving ? "Salvataggio…" : "Salva presenze"}
+                  </Button>
+                </div>
+              )}
+            </fieldset>
+          </form>
         </>
       )}
     </>
