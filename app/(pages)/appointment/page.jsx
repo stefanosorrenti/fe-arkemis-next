@@ -63,8 +63,11 @@ export default function AppointmentPage() {
 
   return (
     <>
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold tracking-tight">Appuntamenti</h1>
+      <div className="mb-6 flex items-center justify-between gap-6 border-b pb-6">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-semibold tracking-tight">Appuntamenti</h1>
+          <p className="text-sm text-muted-foreground">Incontri, partecipanti e stato degli appuntamenti.</p>
+        </div>
         {role === "educator" && (
           <AppNewAppointmentModal onCreated={() => setReload((currentData) => currentData + 1)} />
         )}
@@ -80,8 +83,8 @@ export default function AppointmentPage() {
           <p>Nessun appuntamento trovato.</p>
         ) : (
           <>
-            <Table>
-              <TableHeader>
+            <div className="overflow-hidden rounded-xl border bg-card shadow-sm"><Table className="text-[15px] [&_th]:h-12 [&_th]:px-4 [&_td]:px-4 [&_td]:py-4">
+              <TableHeader className="bg-muted/50">
                 <TableRow>
                   <TableHead>Data e ora</TableHead>
                   <TableHead>Educatore</TableHead>
@@ -117,12 +120,12 @@ export default function AppointmentPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </>
         )}
       </div>
 
-      <div className="mt-4 flex items-center gap-4">
+      <div className="mt-6 flex items-center justify-end gap-4 border-t pt-5 text-sm text-muted-foreground">
         <Button
           variant="outline"
           disabled={loading || offset === 0}

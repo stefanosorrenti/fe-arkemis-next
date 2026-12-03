@@ -64,8 +64,11 @@ export default function StudentsPage() {
 
   return (
     <>
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-semibold tracking-tight">Studenti</h1>
+      <div className="mb-6 flex items-center justify-between gap-6 border-b pb-6">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-semibold tracking-tight">Studenti</h1>
+          <p className="text-sm text-muted-foreground">Anagrafica, dati e stato dei ragazzi.</p>
+        </div>
         {role === "educator" && (
           <AppNuovoStudenteModal onCreated={() => setReload((currentData) => currentData + 1)} />
         )}
@@ -73,8 +76,9 @@ export default function StudentsPage() {
 
       {roleMessage && <p role="alert">{roleMessage}</p>}
 
-      <form onSubmit={handleSearch} className="my-4 flex items-center gap-2">
-        <label htmlFor="search">Cerca ragazzo</label>
+      <form onSubmit={handleSearch} className="mb-6 flex flex-wrap items-end gap-4 rounded-xl border bg-muted/20 p-5">
+        <div className="min-w-60 flex-1 space-y-2">
+        <label htmlFor="search" className="text-sm font-medium">Cerca ragazzo</label>
 
         <Input
           id="search"
@@ -82,14 +86,16 @@ export default function StudentsPage() {
           type="search"
           placeholder="Nome o cognome"
           maxLength={100}
-          className="max-w-sm"
+          className="h-10 bg-background text-base"
         />
+        </div>
 
-        <Button type="submit" disabled={loading}>
+        <Button type="submit" disabled={loading} className="h-10 px-5">
           Cerca
         </Button>
 
-        <label htmlFor="student-state">Stato</label>
+        <div className="space-y-2">
+        <label htmlFor="student-state" className="block text-sm font-medium">Stato</label>
         <select
           id="student-state"
           value={state}
@@ -98,12 +104,13 @@ export default function StudentsPage() {
             setState(event.target.value);
             setOffset(0);
           }}
-          className="h-8 rounded-lg border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+          className="h-10 min-w-40 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
         >
           <option value="active">Attivi</option>
           <option value="archived">Archiviati</option>
           <option value="all">Tutti</option>
         </select>
+        </div>
       </form>
 
       {loading ? (
@@ -120,7 +127,7 @@ export default function StudentsPage() {
         />
       )}
 
-      <div className="mt-4 flex items-center gap-4">
+      <div className="mt-6 flex items-center justify-end gap-4 border-t pt-5 text-sm text-muted-foreground">
         <Button
           variant="outline"
           disabled={loading || offset === 0}

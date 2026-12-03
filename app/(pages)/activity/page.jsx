@@ -65,7 +65,10 @@ export default function ActivityPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">Attività</h1>
+      <div className="mb-6 space-y-2 border-b pb-6">
+        <h1 className="text-3xl font-semibold tracking-tight">Attività</h1>
+        <p className="text-sm text-muted-foreground">Le attività svolte durante gli incontri.</p>
+      </div>
       {roleMessage && <p role="alert">{roleMessage}</p>}
 
       <div className="mt-4">
@@ -76,8 +79,8 @@ export default function ActivityPage() {
         ) : activities.length === 0 ? (
           <p>Nessuna attività trovata.</p>
         ) : (
-          <Table>
-            <TableHeader>
+          <div className="overflow-hidden rounded-xl border bg-card shadow-sm"><Table className="text-[15px] [&_th]:h-12 [&_th]:px-4 [&_td]:px-4 [&_td]:py-4">
+            <TableHeader className="bg-muted/50">
               <TableRow>
                 <TableHead>Data incontro</TableHead>
                 <TableHead>Educatore</TableHead>
@@ -126,13 +129,13 @@ export default function ActivityPage() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+          </Table></div>
         )}
       </div>
 
       <AppActivityModal activity={selectedActivity} onClose={() => setSelectedActivity(null)} />
 
-      <div className="mt-4 flex items-center gap-4">
+      <div className="mt-6 flex items-center justify-end gap-4 border-t pt-5 text-sm text-muted-foreground">
         <Button
           variant="outline"
           disabled={loading || offset === 0}

@@ -19,8 +19,8 @@ export default function AppTable({ students, role, onUpdated }) {
 
   return (
     <>
-      <Table>
-        <TableHeader>
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm"><Table className="text-[15px] [&_th]:h-12 [&_th]:px-4 [&_td]:px-4 [&_td]:py-4">
+        <TableHeader className="bg-muted/50">
           <TableRow>
             <TableHead>Nome e cognome</TableHead>
             <TableHead>Educatore</TableHead>
@@ -52,7 +52,7 @@ export default function AppTable({ students, role, onUpdated }) {
             </TableRow>
           ))}
         </TableBody>
-      </Table>
+      </Table></div>
       <AppStudenteModal
         student={selectedStudent}
         onClose={() => setSelectedStudent(null)}
