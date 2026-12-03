@@ -17,6 +17,7 @@ export default function StudentsPage() {
   const [state, setState] = useState("active");
   const [role, setRole] = useState(null);
   const [roleMessage, setRoleMessage] = useState("");
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     const token = sessionStorage.getItem("access_token");
@@ -59,13 +60,15 @@ export default function StudentsPage() {
       })
       .catch(() => setMessage("Impossibile caricare i ragazzi."))
       .finally(() => setLoading(false));
-  }, [offset, query, state]);
+  }, [offset, query, state, reload]);
 
   return (
     <>
       <div className="flex items-center justify-between">
         <h1>STUDENTI</h1>
-        {role === "educator" && <AppNuovoStudenteModal />}
+        {role === "educator" && (
+          <AppNuovoStudenteModal onCreated={() => setReload((currentData) => currentData + 1)} />
+        )}
       </div>
 
       {roleMessage && <p role="alert">{roleMessage}</p>}
@@ -110,7 +113,7 @@ export default function StudentsPage() {
       ) : students.length === 0 ? (
         <p>Nessun ragazzo trovato con questi criteri.</p>
       ) : (
-        <AppTable students={students} />
+        <AppTable students={students} role={role} />
       )}
 
       <div className="mt-4 flex items-center gap-4">

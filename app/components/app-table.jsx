@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import AppStudenteModal from "@/app/components/app-studente-modal";
+import AppEditStudentModal from "@/app/components/app-edit-student-modal";
 import {
   Table,
   TableHeader,
@@ -12,7 +13,7 @@ import {
   TableCell,
 } from "@/components/ui/table";
 
-export default function AppTable({ students }) {
+export default function AppTable({ students, role }) {
   const [selectedStudent, setSelectedStudent] = useState(null);
 
   return (
@@ -37,9 +38,12 @@ export default function AppTable({ students }) {
               </TableCell>
               <TableCell>{student.is_archived ? "Archiviato" : "Attivo"}</TableCell>
               <TableCell>
-                <Button variant="outline" onClick={() => setSelectedStudent(student)}>
-                  Dettaglio
-                </Button>
+                <div className="flex gap-2">
+                  <Button variant="outline" onClick={() => setSelectedStudent(student)}>
+                    Dettaglio
+                  </Button>
+                  {role === "educator" && <AppEditStudentModal student={student} />}
+                </div>
               </TableCell>
             </TableRow>
           ))}
