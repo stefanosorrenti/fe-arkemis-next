@@ -44,7 +44,7 @@ export default function AppTable({ students, role, onUpdated }) {
                     Dettaglio
                   </Button>
                   {role === "educator" && <AppEditStudentModal student={student} onUpdated={onUpdated} />}
-                  {role === "educator" && !student.is_archived && (
+                  {role === "educator" && (
                     <AppArchiveStudentModal student={student} onUpdated={onUpdated} />
                   )}
                 </div>

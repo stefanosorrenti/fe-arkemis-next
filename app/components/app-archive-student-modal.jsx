@@ -17,6 +17,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const action = student.is_archived ? "Riattiva" : "Archivia";
 
   function handleArchive() {
     if (saving) return;
@@ -25,7 +26,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
     setSaving(true);
     setMessage("");
 
-    api.patch(`/students/${student.id}`, { is_archived: true }, {
+    api.patch(`/students/${student.id}`, { is_archived: !student.is_archived }, {
       headers: {
         Authorization: `Bearer ${token}`,
         "X-Expected-Version": student.version,
@@ -40,7 +41,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
         const detail = error.response?.data?.detail;
         setMessage(typeof detail === "string"
           ? detail
-          : "Archiviazione non confermata. Verifica l'elenco prima di riprovare.");
+          : "Operazione non confermata. Verifica l'elenco prima di riprovare.");
       })
       .finally(() => setSaving(false));
   }
@@ -51,13 +52,15 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
       setOpen(nextOpen);
       if (nextOpen) setMessage("");
     }}>
-      <DialogTrigger render={<Button variant="outline" />}>Archivia</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>{action}</DialogTrigger>
       <DialogContent showCloseButton={!saving} aria-busy={saving}>
         <DialogHeader>
-          <DialogTitle>Archivia ragazzo</DialogTitle>
+          <DialogTitle>{action} ragazzo</DialogTitle>
           <DialogDescription>
-            Vuoi archiviare {student.first_name} {student.last_name}? Il ragazzo
-            sarà rimosso dall’elenco degli attivi, ma resterà tra gli archiviati.
+            Vuoi {student.is_archived ? "riattivare" : "archiviare"} {student.first_name} {student.last_name}?{" "}
+            {student.is_archived
+              ? "Il ragazzo tornerà nell’elenco degli attivi."
+              : "Il ragazzo sarà rimosso dall’elenco degli attivi, ma resterà tra gli archiviati."}
           </DialogDescription>
         </DialogHeader>
 
@@ -68,7 +71,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
             Annulla
           </DialogClose>
           <Button onClick={handleArchive} disabled={saving}>
-            {saving ? "Archiviazione…" : "Archivia"}
+            {saving ? "Salvataggio…" : action}
           </Button>
         </div>
       </DialogContent>
