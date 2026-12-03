@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import AppActivityModal from "@/app/components/app-activity-modal";
+import AppDeleteActivityModal from "@/app/components/app-delete-activity-modal";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -20,6 +21,19 @@ export default function ActivityPage() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [role, setRole] = useState(null);
+  const [roleMessage, setRoleMessage] = useState("");
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    const token = sessionStorage.getItem("access_token");
+    api.get("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 15000,
+    })
+      .then((response) => setRole(response.data.role))
+      .catch(() => setRoleMessage("Impossibile verificare il ruolo. Ricarica la pagina per riprovare."));
+  }, []);
 
   useEffect(() => {
     const token = sessionStorage.getItem("access_token");
@@ -37,11 +51,22 @@ export default function ActivityPage() {
       })
       .catch(() => setMessage("Impossibile caricare le attività."))
       .finally(() => setLoading(false));
-  }, [offset]);
+  }, [offset, reload]);
+
+  function handleDeleted() {
+    setSelectedActivity(null);
+    setLoading(true);
+    if (activities.length === 1 && offset > 0) {
+      setOffset((currentData) => currentData - 20);
+    } else {
+      setReload((currentData) => currentData + 1);
+    }
+  }
 
   return (
     <>
       <h1>ATTIVITÀ</h1>
+      {roleMessage && <p role="alert">{roleMessage}</p>}
 
       <div className="mt-4">
         {loading ? (
@@ -89,9 +114,14 @@ export default function ActivityPage() {
                       : activity.description}
                   </TableCell>
                   <TableCell>
-                    <Button variant="outline" onClick={() => setSelectedActivity(activity)}>
-                      Dettaglio
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button variant="outline" onClick={() => setSelectedActivity(activity)}>
+                        Dettaglio
+                      </Button>
+                      {role === "educator" && (
+                        <AppDeleteActivityModal activity={activity} onDeleted={handleDeleted} />
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
