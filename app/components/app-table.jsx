@@ -21,8 +21,6 @@ export default function AppTable({ students }) {
         <TableHeader>
           <TableRow>
             <TableHead>Nome e cognome</TableHead>
-            <TableHead>Indirizzo di studi</TableHead>
-            <TableHead>Classe</TableHead>
             <TableHead>Educatore</TableHead>
             <TableHead>Stato</TableHead>
             <TableHead>Azioni</TableHead>
@@ -34,8 +32,6 @@ export default function AppTable({ students }) {
               <TableCell>
                 {student.first_name} {student.last_name}
               </TableCell>
-              <TableCell>{student.study_track}</TableCell>
-              <TableCell>{student.school_class}</TableCell>
               <TableCell>
                 {student.educator.first_name} {student.educator.last_name}
               </TableCell>

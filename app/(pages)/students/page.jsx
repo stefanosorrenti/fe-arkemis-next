@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import AppTable from "@/app/components/app-table";
+import AppNuovoStudenteModal from "@/app/components/app-new-student-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -14,6 +15,19 @@ export default function StudentsPage() {
   const [total, setTotal] = useState(0);
   const [query, setQuery] = useState("");
   const [state, setState] = useState("active");
+  const [role, setRole] = useState(null);
+  const [roleMessage, setRoleMessage] = useState("");
+
+  useEffect(() => {
+    const token = sessionStorage.getItem("access_token");
+
+    api.get("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 15000,
+    })
+      .then((response) => setRole(response.data.role))
+      .catch(() => setRoleMessage("Impossibile verificare il ruolo. Ricarica la pagina per riprovare."));
+  }, []);
 
   function handleSearch(event) {
     event.preventDefault();
@@ -49,7 +63,12 @@ export default function StudentsPage() {
 
   return (
     <>
-      <h1>STUDENTI</h1>
+      <div className="flex items-center justify-between">
+        <h1>STUDENTI</h1>
+        {role === "educator" && <AppNuovoStudenteModal />}
+      </div>
+
+      {roleMessage && <p role="alert">{roleMessage}</p>}
 
       <form onSubmit={handleSearch} className="my-4 flex items-center gap-2">
         <label htmlFor="search">Cerca ragazzo</label>
