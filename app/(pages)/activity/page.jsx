@@ -65,7 +65,7 @@ export default function ActivityPage() {
 
   return (
     <>
-      <h1>ATTIVITÀ</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Attività</h1>
       {roleMessage && <p role="alert">{roleMessage}</p>}
 
       <div className="mt-4">

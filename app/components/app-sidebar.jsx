@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, ClipboardList, Users } from "lucide-react";
+import { CalendarDays, ClipboardList, LayoutDashboard, Users } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -28,6 +28,16 @@ export default function AppSidebar() {
           <SidebarGroupContent>
             <nav aria-label="Navigazione principale">
               <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    render={<Link href="/" />}
+                    isActive={pathname === "/"}
+                    aria-current={pathname === "/" ? "page" : undefined}
+                  >
+                    <LayoutDashboard aria-hidden="true" />
+                    <span>Dashboard</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     render={<Link href="/students" />}

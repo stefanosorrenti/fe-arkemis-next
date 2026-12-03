@@ -102,8 +102,8 @@ export default function AppointmentDetailPage() {
 
   return (
     <>
-      <div className="flex items-center justify-between">
-        <h1>DETTAGLIO APPUNTAMENTO</h1>
+      <div className="mb-8 flex items-center justify-between gap-6 border-b pb-6">
+        <h1 className="text-3xl font-semibold tracking-tight">Dettaglio appuntamento</h1>
         <Button variant="outline" render={<Link href="/appointment" />}>Torna agli appuntamenti</Button>
       </div>
       {roleMessage && <p role="alert">{roleMessage}</p>}
@@ -113,20 +113,28 @@ export default function AppointmentDetailPage() {
         <p className="mt-4" role="alert">{message}</p>
       ) : appointment && (
         <>
-          <dl className="my-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-            <dt className="font-medium">Data e ora</dt>
-            <dd>{new Date(appointment.starts_at).toLocaleString("it-IT", {
+          <dl className="mb-6 grid grid-cols-2 gap-6 rounded-xl border bg-card p-6 shadow-sm xl:grid-cols-4">
+            <div className="space-y-2">
+            <dt className="text-sm font-medium text-muted-foreground">Data e ora</dt>
+            <dd className="text-lg font-semibold">{new Date(appointment.starts_at).toLocaleString("it-IT", {
               timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short",
             })}</dd>
-            <dt className="font-medium">Durata</dt>
-            <dd>{appointment.duration_minutes} minuti</dd>
-            <dt className="font-medium">Educatore</dt>
-            <dd>{appointment.educator.first_name} {appointment.educator.last_name}</dd>
-            <dt className="font-medium">Stato</dt>
-            <dd>{appointmentStatuses[appointment.status]}</dd>
+            </div>
+            <div className="space-y-2">
+            <dt className="text-sm font-medium text-muted-foreground">Durata</dt>
+            <dd className="text-lg font-semibold">{appointment.duration_minutes} minuti</dd>
+            </div>
+            <div className="space-y-2">
+            <dt className="text-sm font-medium text-muted-foreground">Educatore</dt>
+            <dd className="text-lg font-semibold">{appointment.educator.first_name} {appointment.educator.last_name}</dd>
+            </div>
+            <div className="space-y-2">
+            <dt className="text-sm font-medium text-muted-foreground">Stato</dt>
+            <dd className="inline-flex rounded-full border bg-muted px-3 py-1 text-sm font-medium">{appointmentStatuses[appointment.status]}</dd>
+            </div>
           </dl>
           {role === "educator" && appointment.status === "scheduled" && (
-            <div className="mb-4">
+            <div className="mb-8 flex justify-end">
               <AppCancelAppointmentModal
                 key={appointment.id}
                 appointment={appointment}
@@ -139,7 +147,7 @@ export default function AppointmentDetailPage() {
             </div>
           )}
           {role === "educator" && appointment.status === "completed" && appointment.session_id && (
-            <div className="mb-4">
+            <div className="mb-8 flex justify-end">
               <AppNewActivityModal
                 key={appointment.id}
                 appointment={appointment}
@@ -150,21 +158,25 @@ export default function AppointmentDetailPage() {
               />
             </div>
           )}
-          <h2 className="mb-2 font-medium">Partecipanti</h2>
+          <section className="overflow-hidden rounded-xl border bg-card shadow-sm" aria-labelledby="participants-title">
+          <div className="flex items-center gap-3 border-b px-6 py-5">
+            <h2 id="participants-title" className="text-xl font-semibold tracking-tight">Partecipanti</h2>
+            <span className="rounded-full bg-muted px-2.5 py-0.5 text-sm font-medium">{appointment.participants.length}</span>
+          </div>
           <form onSubmit={handleSubmit} aria-busy={saving}>
             <fieldset disabled={saving}>
               <Table>
-                <TableHeader>
+                <TableHeader className="bg-muted/50">
                   <TableRow>
-                    <TableHead>Nome e cognome</TableHead>
-                    <TableHead>Presenza</TableHead>
+                    <TableHead className="px-6 py-3">Nome e cognome</TableHead>
+                    <TableHead className="px-6 py-3">Presenza</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {appointment.participants.map((participant) => (
                     <TableRow key={participant.student_id}>
-                      <TableCell>{participant.first_name} {participant.last_name}</TableCell>
-                      <TableCell>
+                      <TableCell className="px-6 py-4 font-medium">{participant.first_name} {participant.last_name}</TableCell>
+                      <TableCell className="px-6 py-4">
                         {canRecordAttendance ? (
                           <select
                             key={`${appointment.id}-${participant.student_id}`}
@@ -188,8 +200,8 @@ export default function AppointmentDetailPage() {
                 </TableBody>
               </Table>
               {canRecordAttendance && (
-                <div className="mt-4 space-y-3">
-                  <p>Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
+                <div className="space-y-4 border-t bg-muted/30 p-6">
+                  <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
                   {saveMessage && <p role="alert">{saveMessage}</p>}
                   <Button type="submit" disabled={saving}>
                     {saving ? "Salvataggio…" : "Salva presenze"}
@@ -198,6 +210,7 @@ export default function AppointmentDetailPage() {
               )}
             </fieldset>
           </form>
+          </section>
         </>
       )}
     </>

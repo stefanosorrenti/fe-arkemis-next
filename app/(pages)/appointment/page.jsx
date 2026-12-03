@@ -64,7 +64,7 @@ export default function AppointmentPage() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h1>APPUNTAMENTI</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Appuntamenti</h1>
         {role === "educator" && (
           <AppNewAppointmentModal onCreated={() => setReload((currentData) => currentData + 1)} />
         )}

@@ -65,7 +65,7 @@ export default function StudentsPage() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h1>STUDENTI</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Studenti</h1>
         {role === "educator" && (
           <AppNuovoStudenteModal onCreated={() => setReload((currentData) => currentData + 1)} />
         )}
