@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
+import AppNewAppointmentModal from "@/app/components/app-new-appointment-modal";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -25,6 +26,20 @@ export default function AppointmentPage() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [role, setRole] = useState(null);
+  const [roleMessage, setRoleMessage] = useState("");
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    const token = sessionStorage.getItem("access_token");
+
+    api.get("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 15000,
+    })
+      .then((response) => setRole(response.data.role))
+      .catch(() => setRoleMessage("Impossibile verificare il ruolo. Ricarica la pagina per riprovare."));
+  }, []);
 
   useEffect(() => {
     const token = sessionStorage.getItem("access_token");
@@ -43,11 +58,17 @@ export default function AppointmentPage() {
       })
       .catch(() => setMessage("Impossibile caricare gli appuntamenti."))
       .finally(() => setLoading(false));
-  }, [offset]);
+  }, [offset, reload]);
 
   return (
     <>
-      <h1>APPUNTAMENTI</h1>
+      <div className="flex items-center justify-between">
+        <h1>APPUNTAMENTI</h1>
+        {role === "educator" && (
+          <AppNewAppointmentModal onCreated={() => setReload((currentData) => currentData + 1)} />
+        )}
+      </div>
+      {roleMessage && <p role="alert">{roleMessage}</p>}
 
       <div className="mt-4">
         {loading ? (
