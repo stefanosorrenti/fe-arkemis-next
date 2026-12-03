@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,9 +15,40 @@ import {
 } from "@/components/ui/dialog";
 
 export default function AppNewStudentModal() {
+  const [educators, setEducators] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  function loadEducators(offset) {
+    const token = sessionStorage.getItem("access_token");
+    setLoading(true);
+    setMessage("");
+
+    api.get("/educators", {
+      headers: { Authorization: `Bearer ${token}` },
+      params: { is_active: true, limit: 20, offset },
+      timeout: 15000,
+    })
+      .then((response) => {
+        setEducators((currentData) =>
+          offset === 0 ? response.data.items : [...currentData, ...response.data.items]
+        );
+        setTotal(response.data.total);
+      })
+      .catch(() => setMessage("Impossibile caricare gli educatori."))
+      .finally(() => setLoading(false));
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger render={<Button />}>Nuovo ragazzo</DialogTrigger>
+    <Dialog onOpenChange={(open) => {
+      if (open) {
+        setEducators([]);
+        setTotal(0);
+        loadEducators(0);
+      }
+    }}>
+      <DialogTrigger render={<Button disabled={loading} />}>Nuovo ragazzo</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Nuovo ragazzo</DialogTitle>
@@ -49,12 +82,32 @@ export default function AppNewStudentModal() {
               id="new-educator"
               name="educator_id"
               defaultValue=""
-              disabled
+              disabled={loading || educators.length === 0}
               required
               className="h-8 w-full rounded-lg border border-input bg-background px-2 text-sm disabled:opacity-50"
             >
               <option value="">Seleziona un educatore</option>
+              {educators.map((educator) => (
+                <option key={educator.id} value={educator.id}>
+                  {educator.first_name} {educator.last_name}
+                </option>
+              ))}
             </select>
+            {loading && <p role="status">Caricamento educatori…</p>}
+            {message && <p role="alert">{message}</p>}
+            {!loading && !message && educators.length === 0 && (
+              <p>Nessun educatore attivo disponibile.</p>
+            )}
+            {(message || educators.length < total) && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                onClick={() => loadEducators(educators.length)}
+              >
+                {message ? "Riprova" : "Carica altri"}
+              </Button>
+            )}
           </div>
 
           <div className="flex justify-end gap-2">
