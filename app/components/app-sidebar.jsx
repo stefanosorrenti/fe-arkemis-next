@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { CalendarDays, ClipboardList, DoorOpen, LayoutDashboard, Users } from "lucide-react";
+import { BookOpen, CalendarDays, ClipboardList, DoorOpen, LayoutDashboard, Tags, Users } from "lucide-react";
 import { api } from "@/app/lib/api";
 import {
   Sidebar,
@@ -112,6 +112,30 @@ export default function AppSidebar() {
                   >
                     <ClipboardList aria-hidden="true" />
                     <span>Attività</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    render={<Link href="/subjects" />}
+                    size="lg"
+                    className="gap-3 px-3 text-base [&_svg]:size-5"
+                    isActive={pathname === "/subjects" || pathname.startsWith("/subjects/")}
+                    aria-current={pathname === "/subjects" ? "page" : undefined}
+                  >
+                    <BookOpen aria-hidden="true" />
+                    <span>Materie</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    render={<Link href="/activity-types" />}
+                    size="lg"
+                    className="gap-3 px-3 text-base [&_svg]:size-5"
+                    isActive={pathname === "/activity-types" || pathname.startsWith("/activity-types/")}
+                    aria-current={pathname === "/activity-types" ? "page" : undefined}
+                  >
+                    <Tags aria-hidden="true" />
+                    <span>Tipologie</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>

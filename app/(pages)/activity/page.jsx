@@ -85,9 +85,7 @@ export default function ActivityPage() {
                 <TableHead>Data incontro</TableHead>
                 <TableHead>Educatore</TableHead>
                 <TableHead>Materia</TableHead>
-                <TableHead>Tipologia</TableHead>
                 <TableHead>Ragazzi</TableHead>
-                <TableHead>Descrizione</TableHead>
                 <TableHead>Azioni</TableHead>
               </TableRow>
             </TableHeader>
@@ -105,16 +103,10 @@ export default function ActivityPage() {
                     {activity.educator.first_name} {activity.educator.last_name}
                   </TableCell>
                   <TableCell>{activity.subject.name}</TableCell>
-                  <TableCell>{activity.activity_type.name}</TableCell>
                   <TableCell className="whitespace-normal">
                     {activity.students
                       .map((student) => `${student.first_name} ${student.last_name}`)
                       .join(", ")}
-                  </TableCell>
-                  <TableCell className="max-w-xs whitespace-normal break-words">
-                    {activity.description.length > 120
-                      ? `${activity.description.slice(0, 120)}…`
-                      : activity.description}
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-2">
