@@ -23,7 +23,7 @@ export default function AppStudenteModal({ student, onClose }) {
         </DialogHeader>
 
         {student && (
-          <dl className="grid grid-cols-2 gap-3 text-sm">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border bg-muted/20 p-4 text-sm leading-relaxed [&>dt]:text-muted-foreground [&>dd]:min-w-0 [&>dd]:wrap-break-word [&>dd]:font-medium">
             <dt>Nome</dt>
             <dd>{student.first_name}</dd>
 

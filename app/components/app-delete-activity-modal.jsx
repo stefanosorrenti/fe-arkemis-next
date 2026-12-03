@@ -59,7 +59,7 @@ export default function AppDeleteActivityModal({ activity, onDeleted }) {
           </DialogDescription>
         </DialogHeader>
         {message && <p role="alert">{message}</p>}
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-3 border-t pt-4">
           <DialogClose render={<Button variant="outline" disabled={saving} />}>Annulla</DialogClose>
           <Button onClick={handleDelete} disabled={saving}>
             {saving ? "Eliminazione…" : "Conferma eliminazione"}

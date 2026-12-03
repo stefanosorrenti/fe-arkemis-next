@@ -98,7 +98,7 @@ export default function AppNewStudentModal({ onCreated }) {
         </DialogHeader>
 
         <form onSubmit={handleSubmit} aria-busy={saving}>
-          <fieldset disabled={saving} className="space-y-4">
+          <fieldset disabled={saving} className="space-y-5">
             <div className="space-y-2">
               <label htmlFor="new-first-name">Nome</label>
               <Input id="new-first-name" name="first_name" maxLength={100} required />
@@ -155,7 +155,7 @@ export default function AppNewStudentModal({ onCreated }) {
 
             {saveMessage && <p role="alert">{saveMessage}</p>}
 
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-3 border-t pt-4">
               <DialogClose render={<Button type="button" variant="outline" />}>
                 Annulla
               </DialogClose>

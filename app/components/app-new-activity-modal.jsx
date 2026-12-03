@@ -125,7 +125,7 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
           <DialogDescription>Descrivi l'attività svolta e seleziona i ragazzi tra i presenti all'incontro.</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} aria-busy={saving}>
-          <fieldset disabled={saving} className="space-y-4">
+          <fieldset disabled={saving} className="space-y-5">
             <div className="space-y-2">
               <label htmlFor="activity-subject">Materia</label>
               <select id="activity-subject" name="subject_id" defaultValue="" required
@@ -167,9 +167,9 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
             </div>
             <fieldset className="space-y-2">
               <legend>Ragazzi presenti (seleziona da 1 a 20)</legend>
-              <div className="max-h-40 space-y-2 overflow-y-auto">
+              <div className="max-h-40 space-y-2 overflow-y-auto rounded-lg border p-3">
                 {presentStudents.map((student) => (
-                  <label key={student.student_id} className="flex items-center gap-2">
+                  <label key={student.student_id} className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-muted/50">
                     <input type="checkbox" name="student_ids" value={student.student_id} />
                     {student.first_name} {student.last_name}
                   </label>
@@ -178,7 +178,7 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
               {presentStudents.length === 0 && <p>Nessun ragazzo presente.</p>}
             </fieldset>
             {saveMessage && <p role="alert">{saveMessage}</p>}
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-3 border-t pt-4">
               <DialogClose render={<Button type="button" variant="outline" />}>Annulla</DialogClose>
               <Button type="submit" disabled={saving || subjectLoading || typeLoading || !subjects.length || !activityTypes.length || !presentStudents.length}>
                 {saving ? "Salvataggio…" : "Salva"}

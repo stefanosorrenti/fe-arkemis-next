@@ -66,7 +66,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
 
         {message && <p role="alert">{message}</p>}
 
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-3 border-t pt-4">
           <DialogClose render={<Button variant="outline" disabled={saving} />}>
             Annulla
           </DialogClose>

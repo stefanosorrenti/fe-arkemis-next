@@ -26,7 +26,7 @@ export default function AppActivityModal({ activity, onClose }) {
 
         {activity && (
           <>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-lg border bg-muted/20 p-4 text-sm leading-relaxed [&>dt]:text-muted-foreground [&>dd]:min-w-0 [&>dd]:wrap-break-word [&>dd]:font-medium">
               <dt>Data incontro</dt>
               <dd>{new Date(activity.appointment_starts_at).toLocaleString("it-IT", {
                 timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short",

@@ -99,7 +99,7 @@ export default function AppEditStudentModal({ student, onUpdated }) {
         </DialogHeader>
 
         <form onSubmit={handleSubmit} aria-busy={saving}>
-          <fieldset disabled={saving} className="space-y-4">
+          <fieldset disabled={saving} className="space-y-5">
           <div className="space-y-2">
             <label htmlFor={`edit-first-name-${student.id}`}>Nome</label>
             <Input
@@ -184,7 +184,7 @@ export default function AppEditStudentModal({ student, onUpdated }) {
 
           {saveMessage && <p role="alert">{saveMessage}</p>}
 
-          <div className="flex justify-end gap-2">
+          <div className="flex justify-end gap-3 border-t pt-4">
             <DialogClose render={<Button type="button" variant="outline" />}>
               Annulla
             </DialogClose>

@@ -66,7 +66,7 @@ export default function AppCancelAppointmentModal({ appointment, onUpdated, disa
 
         {message && <p role="alert">{message}</p>}
 
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-3 border-t pt-4">
           <DialogClose render={<Button variant="outline" disabled={saving} />}>
             Indietro
           </DialogClose>
