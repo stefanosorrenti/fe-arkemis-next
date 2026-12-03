@@ -16,6 +16,7 @@ export default function AppTable({ students }) {
           <TableHead>Indirizzo di studi</TableHead>
           <TableHead>Classe</TableHead>
           <TableHead>Educatore</TableHead>
+          <TableHead>Stato</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -29,6 +30,7 @@ export default function AppTable({ students }) {
             <TableCell>
               {student.educator.first_name} {student.educator.last_name}
             </TableCell>
+            <TableCell>{student.is_archived ? "Archiviato" : "Attivo"}</TableCell>
           </TableRow>
         ))}
       </TableBody>

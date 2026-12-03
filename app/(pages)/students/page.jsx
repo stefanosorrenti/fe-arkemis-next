@@ -13,6 +13,7 @@ export default function StudentsPage() {
   const [offset, setOffset] = useState(0);
   const [total, setTotal] = useState(0);
   const [query, setQuery] = useState("");
+  const [state, setState] = useState("active");
 
   function handleSearch(event) {
     event.preventDefault();
@@ -34,6 +35,7 @@ export default function StudentsPage() {
         limit: 20,
         offset,
         q: query || undefined,
+        state,
       },
       timeout: 15000,
     })
@@ -43,7 +45,7 @@ export default function StudentsPage() {
       })
       .catch(() => setMessage("Impossibile caricare i ragazzi."))
       .finally(() => setLoading(false));
-  }, [offset, query]);
+  }, [offset, query, state]);
 
   return (
     <>
@@ -64,6 +66,22 @@ export default function StudentsPage() {
         <Button type="submit" disabled={loading}>
           Cerca
         </Button>
+
+        <label htmlFor="student-state">Stato</label>
+        <select
+          id="student-state"
+          value={state}
+          disabled={loading}
+          onChange={(event) => {
+            setState(event.target.value);
+            setOffset(0);
+          }}
+          className="h-8 rounded-lg border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <option value="active">Attivi</option>
+          <option value="archived">Archiviati</option>
+          <option value="all">Tutti</option>
+        </select>
       </form>
 
       {loading ? (
@@ -71,7 +89,7 @@ export default function StudentsPage() {
       ) : message ? (
         <p role="alert">{message}</p>
       ) : students.length === 0 ? (
-        <p>Nessun ragazzo attivo trovato con questi criteri.</p>
+        <p>Nessun ragazzo trovato con questi criteri.</p>
       ) : (
         <AppTable students={students} />
       )}
