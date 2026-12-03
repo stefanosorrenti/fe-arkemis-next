@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
+import AppActivityModal from "@/app/components/app-activity-modal";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -14,6 +15,7 @@ import {
 
 export default function ActivityPage() {
   const [activities, setActivities] = useState([]);
+  const [selectedActivity, setSelectedActivity] = useState(null);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -58,6 +60,7 @@ export default function ActivityPage() {
                 <TableHead>Tipologia</TableHead>
                 <TableHead>Ragazzi</TableHead>
                 <TableHead>Descrizione</TableHead>
+                <TableHead>Azioni</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -85,12 +88,19 @@ export default function ActivityPage() {
                       ? `${activity.description.slice(0, 120)}…`
                       : activity.description}
                   </TableCell>
+                  <TableCell>
+                    <Button variant="outline" onClick={() => setSelectedActivity(activity)}>
+                      Dettaglio
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         )}
       </div>
+
+      <AppActivityModal activity={selectedActivity} onClose={() => setSelectedActivity(null)} />
 
       <div className="mt-4 flex items-center gap-4">
         <Button
