@@ -21,6 +21,23 @@ export default function AppointmentDetailPage() {
   const [appointment, setAppointment] = useState(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [role, setRole] = useState(null);
+  const [roleMessage, setRoleMessage] = useState("");
+
+  const canRecordAttendance = role === "educator" &&
+    appointment?.status === "scheduled" &&
+    new Date(appointment.ends_at).getTime() <= Date.now();
+
+  useEffect(() => {
+    const token = sessionStorage.getItem("access_token");
+
+    api.get("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 15000,
+    })
+      .then((response) => setRole(response.data.role))
+      .catch(() => setRoleMessage("Impossibile verificare il ruolo. Ricarica la pagina per riprovare."));
+  }, []);
 
   useEffect(() => {
     const token = sessionStorage.getItem("access_token");
@@ -45,6 +62,7 @@ export default function AppointmentDetailPage() {
         <h1>DETTAGLIO APPUNTAMENTO</h1>
         <Button variant="outline" render={<Link href="/appointment" />}>Torna agli appuntamenti</Button>
       </div>
+      {roleMessage && <p role="alert">{roleMessage}</p>}
       {loading ? (
         <p className="mt-4" role="status">Caricamento…</p>
       ) : message ? (
@@ -76,13 +94,35 @@ export default function AppointmentDetailPage() {
                 <TableRow key={participant.student_id}>
                   <TableCell>{participant.first_name} {participant.last_name}</TableCell>
                   <TableCell>
-                    {participant.attendance === "present" ? "Presente" :
-                      participant.attendance === "absent" ? "Assente" : "Non registrata"}
+                    {canRecordAttendance ? (
+                      <select
+                        key={`${appointment.id}-${participant.student_id}`}
+                        name={`attendance-${participant.student_id}`}
+                        aria-label={`Presenza di ${participant.first_name} ${participant.last_name}`}
+                        defaultValue=""
+                        required
+                        className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
+                      >
+                        <option value="" disabled>Seleziona presenza</option>
+                        <option value="present">Presente</option>
+                        <option value="absent">Assente</option>
+                      </select>
+                    ) : (
+                      participant.attendance === "present" ? "Presente" :
+                        participant.attendance === "absent" ? "Assente" : "Non registrata"
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
+          {canRecordAttendance && (
+            <div className="mt-4 space-y-3">
+              <p>Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
+              {/* Il collegamento alla PUT verrà aggiunto nel prossimo passo. */}
+              <Button type="button" disabled>Salva presenze</Button>
+            </div>
+          )}
         </>
       )}
     </>
