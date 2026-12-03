@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { api } from "@/app/lib/api";
 import AppNewAppointmentModal from "@/app/components/app-new-appointment-modal";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,7 @@ export default function AppointmentPage() {
                   <TableHead>Educatore</TableHead>
                   <TableHead>Partecipanti</TableHead>
                   <TableHead>Stato</TableHead>
+                  <TableHead>Azioni</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -107,6 +109,11 @@ export default function AppointmentPage() {
                         .join(", ")}
                     </TableCell>
                     <TableCell>{appointmentStatuses[appointment.status]}</TableCell>
+                    <TableCell>
+                      <Button variant="outline" render={<Link href={`/appointment/${appointment.id}`} />}>
+                        Dettaglio
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
