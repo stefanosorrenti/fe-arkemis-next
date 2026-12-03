@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { api } from "@/app/lib/api";
 import AppCancelAppointmentModal from "@/app/components/app-cancel-appointment-modal";
+import AppNewActivityModal from "@/app/components/app-new-activity-modal";
 import { Button } from "@/components/ui/button";
 import {
   Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
@@ -131,6 +132,18 @@ export default function AppointmentDetailPage() {
                 appointment={appointment}
                 disabled={saving}
                 onUpdated={() => {
+                  setLoading(true);
+                  setReload((currentData) => currentData + 1);
+                }}
+              />
+            </div>
+          )}
+          {role === "educator" && appointment.status === "completed" && appointment.session_id && (
+            <div className="mb-4">
+              <AppNewActivityModal
+                key={appointment.id}
+                appointment={appointment}
+                onCreated={() => {
                   setLoading(true);
                   setReload((currentData) => currentData + 1);
                 }}
