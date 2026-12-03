@@ -1,15 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [checkingSession, setCheckingSession] = useState(true);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  async function handleSubmit(event) {
+  useEffect(() => {
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+      setCheckingSession(false);
+      return;
+    }
+
+    api.get("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 15000,
+    })
+      .then(() => router.replace("/"))
+      .catch((error) => {
+        if (error.response?.status === 401) {
+          sessionStorage.removeItem("access_token");
+        } else {
+          setMessage("Impossibile verificare la sessione. Riprova tra poco.");
+        }
+        setCheckingSession(false);
+      });
+  }, [router]);
+
+  function handleSubmit(event) {
     event.preventDefault();
     if (loading) return;
 
@@ -17,22 +43,27 @@ export default function LoginPage() {
     setLoading(true);
     setMessage("");
 
-    try {
-      await api.post("/auth/login", {
-        email: formData.get("email").trim(),
-        password: formData.get("password"),
-      });
-      setMessage("Credenziali verificate correttamente.");
-    } catch (error) {
-      const detail = error.response?.data?.detail;
-      setMessage(
-        typeof detail === "string"
-          ? detail
-          : "Impossibile completare l'accesso. Riprova."
-      );
-    } finally {
-      setLoading(false);
-    }
+    api.post("/auth/login", {
+      email: formData.get("email").trim(),
+      password: formData.get("password"),
+    })
+      .then((response) => {
+        sessionStorage.setItem("access_token", response.data.access_token);
+        router.replace("/");
+      })
+      .catch((error) => {
+        const detail = error.response?.data?.detail;
+        setMessage(
+          typeof detail === "string"
+            ? detail
+            : "Impossibile completare l'accesso. Riprova."
+        );
+      })
+      .finally(() => setLoading(false));
+  }
+
+  if (checkingSession) {
+    return <main className="p-8" role="status">Verifica della sessione…</main>;
   }
 
   return (
