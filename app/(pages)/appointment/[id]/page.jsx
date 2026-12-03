@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { api } from "@/app/lib/api";
+import AppCancelAppointmentModal from "@/app/components/app-cancel-appointment-modal";
 import { Button } from "@/components/ui/button";
 import {
   Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
@@ -123,6 +124,19 @@ export default function AppointmentDetailPage() {
             <dt className="font-medium">Stato</dt>
             <dd>{appointmentStatuses[appointment.status]}</dd>
           </dl>
+          {role === "educator" && appointment.status === "scheduled" && (
+            <div className="mb-4">
+              <AppCancelAppointmentModal
+                key={appointment.id}
+                appointment={appointment}
+                disabled={saving}
+                onUpdated={() => {
+                  setLoading(true);
+                  setReload((currentData) => currentData + 1);
+                }}
+              />
+            </div>
+          )}
           <h2 className="mb-2 font-medium">Partecipanti</h2>
           <form onSubmit={handleSubmit} aria-busy={saving}>
             <fieldset disabled={saving}>
