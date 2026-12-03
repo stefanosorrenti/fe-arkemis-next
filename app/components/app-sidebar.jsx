@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CalendarDays, ClipboardList, Users } from "lucide-react";
 import {
   Sidebar,
@@ -14,6 +15,9 @@ import {
 } from "@/components/ui/sidebar";
 
 export default function AppSidebar() {
+  const pathname = usePathname();
+  
+
   return (
     <Sidebar collapsible="none" className="sticky top-0 h-svh shrink-0">
       <SidebarHeader className="p-4">
@@ -25,19 +29,31 @@ export default function AppSidebar() {
             <nav aria-label="Navigazione principale">
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={<Link href="/students" />}>
+                  <SidebarMenuButton
+                    render={<Link href="/students" />}
+                    isActive={pathname === "/students" || pathname.startsWith("/students/")}
+                    aria-current={pathname === "/students" ? "page" : undefined}
+                  >
                     <Users aria-hidden="true" />
                     <span>Ragazzi</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={<Link href="/appointment" />}>
+                  <SidebarMenuButton
+                    render={<Link href="/appointment" />}
+                    isActive={pathname === "/appointment" || pathname.startsWith("/appointment/")}
+                    aria-current={pathname === "/appointment" ? "page" : undefined}
+                  >
                     <CalendarDays aria-hidden="true" />
                     <span>Appuntamenti</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={<Link href="/activity" />}>
+                  <SidebarMenuButton
+                    render={<Link href="/activity" />}
+                    isActive={pathname === "/activity" || pathname.startsWith("/activity/")}
+                    aria-current={pathname === "/activity" ? "page" : undefined}
+                  >
                     <ClipboardList aria-hidden="true" />
                     <span>Attività</span>
                   </SidebarMenuButton>
