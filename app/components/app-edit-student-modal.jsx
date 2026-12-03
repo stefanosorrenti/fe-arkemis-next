@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,9 +15,40 @@ import {
 } from "@/components/ui/dialog";
 
 export default function AppEditStudentModal({ student }) {
+  const [educators, setEducators] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  function loadEducators(offset) {
+    const token = sessionStorage.getItem("access_token");
+    setLoading(true);
+    setMessage("");
+
+    api.get("/educators", {
+      headers: { Authorization: `Bearer ${token}` },
+      params: { is_active: true, limit: 20, offset },
+      timeout: 15000,
+    })
+      .then((response) => {
+        setEducators((currentData) =>
+          offset === 0 ? response.data.items : [...currentData, ...response.data.items]
+        );
+        setTotal(response.data.total);
+      })
+      .catch(() => setMessage("Impossibile caricare gli educatori."))
+      .finally(() => setLoading(false));
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Modifica</DialogTrigger>
+    <Dialog onOpenChange={(open) => {
+      if (open) {
+        setEducators([]);
+        setTotal(0);
+        loadEducators(0);
+      }
+    }}>
+      <DialogTrigger render={<Button variant="outline" disabled={loading} />}>Modifica</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Modifica ragazzo</DialogTitle>
@@ -73,13 +106,36 @@ export default function AppEditStudentModal({ student }) {
               id={`edit-educator-${student.id}`}
               name="educator_id"
               defaultValue={student.educator.id}
-              disabled
+              disabled={loading}
+              required
               className="h-8 w-full rounded-lg border border-input bg-background px-2 text-sm disabled:opacity-50"
             >
               <option value={student.educator.id}>
                 {student.educator.first_name} {student.educator.last_name}
               </option>
+              {educators
+                .filter((educator) => educator.id !== student.educator.id)
+                .map((educator) => (
+                  <option key={educator.id} value={educator.id}>
+                    {educator.first_name} {educator.last_name}
+                  </option>
+                ))}
             </select>
+            {loading && <p role="status">Caricamento educatori…</p>}
+            {message && <p role="alert">{message}</p>}
+            {!loading && !message && total === 0 && (
+              <p>Nessun educatore attivo disponibile. Rimane quello già assegnato.</p>
+            )}
+            {(message || educators.length < total) && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={loading}
+                onClick={() => loadEducators(educators.length)}
+              >
+                {message ? "Riprova" : "Carica altri"}
+              </Button>
+            )}
           </div>
 
           <div className="flex justify-end gap-2">
