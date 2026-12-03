@@ -1,7 +1,7 @@
 export default function ActivityPage() {
   return (
     <>
-      ACTIVITY
+      <h1>ATTIVITÀ</h1>
     </>
   )
 }

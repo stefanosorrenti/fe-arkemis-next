@@ -1,7 +1,7 @@
 export default function AppointmentPage() {
   return (
     <>
-      APPOINTMENT
+      <h1>APPUNTAMENTI</h1>
     </>
   );
 }

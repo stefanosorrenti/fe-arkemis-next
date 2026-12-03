@@ -1,7 +1,7 @@
 export default function StudentsPage() {
   return (
     <>
-      STUDENTI
+      <h1>STUDENTI</h1>
     </>
   );
 }
