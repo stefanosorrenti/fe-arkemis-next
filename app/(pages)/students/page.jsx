@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import AppTable from "@/app/components/app-table";
@@ -114,7 +116,7 @@ export default function StudentsPage() {
       </form>
 
       {loading ? (
-        <p role="status">Caricamento…</p>
+        <AppLoading label="Caricamento…" />
       ) : message ? (
         <p role="alert">{message}</p>
       ) : students.length === 0 ? (

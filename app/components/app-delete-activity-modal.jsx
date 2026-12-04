@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -62,7 +64,7 @@ export default function AppDeleteActivityModal({ activity, onDeleted }) {
         <div className="flex justify-end gap-3 border-t pt-4">
           <DialogClose render={<Button variant="outline" disabled={saving} />}>Annulla</DialogClose>
           <Button onClick={handleDelete} disabled={saving}>
-            {saving ? "Eliminazione…" : "Conferma eliminazione"}
+            {saving ? <AppLoading label="Eliminazione…" className="min-h-0 text-current [&_svg]:size-4" /> : "Conferma eliminazione"}
           </Button>
         </div>
       </DialogContent>

@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/app/lib/api";
@@ -39,7 +41,7 @@ export default function PagesLayout({ children }) {
   }
 
   if (checkingSession) {
-    return <main className="p-8" role="status">Verifica della sessione…</main>;
+    return <main><AppLoading label="Verifica della sessione…" className="min-h-svh" /></main>;
   }
 
   return (

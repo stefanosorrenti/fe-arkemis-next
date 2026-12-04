@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/app/lib/api";
@@ -76,7 +78,7 @@ export default function AppointmentPage() {
 
       <div className="mt-4">
         {loading ? (
-          <p role="status">Caricamento…</p>
+          <AppLoading label="Caricamento…" />
         ) : message ? (
           <p role="alert">{message}</p>
         ) : appointments.length === 0 ? (

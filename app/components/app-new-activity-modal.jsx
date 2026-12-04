@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -134,7 +136,7 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
                 <option value="">Seleziona una materia</option>
                 {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
               </select>
-              {subjectLoading && <p role="status">Caricamento materie…</p>}
+              {subjectLoading && <AppLoading label="Caricamento materie…" className="min-h-12" />}
               {subjectMessage && <p role="alert">{subjectMessage}</p>}
               {!subjectLoading && !subjectMessage && subjects.length === 0 && <p>Nessuna materia attiva disponibile.</p>}
               {(subjectMessage || subjects.length < subjectTotal) && (
@@ -151,7 +153,7 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
                 <option value="">Seleziona una tipologia</option>
                 {activityTypes.map((type) => <option key={type.id} value={type.id}>{type.name}</option>)}
               </select>
-              {typeLoading && <p role="status">Caricamento tipologie…</p>}
+              {typeLoading && <AppLoading label="Caricamento tipologie…" className="min-h-12" />}
               {typeMessage && <p role="alert">{typeMessage}</p>}
               {!typeLoading && !typeMessage && activityTypes.length === 0 && <p>Nessuna tipologia attiva disponibile.</p>}
               {(typeMessage || activityTypes.length < typeTotal) && (
@@ -181,7 +183,7 @@ export default function AppNewActivityModal({ appointment, onCreated }) {
             <div className="flex justify-end gap-3 border-t pt-4">
               <DialogClose render={<Button type="button" variant="outline" />}>Annulla</DialogClose>
               <Button type="submit" disabled={saving || subjectLoading || typeLoading || !subjects.length || !activityTypes.length || !presentStudents.length}>
-                {saving ? "Salvataggio…" : "Salva"}
+                {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : "Salva"}
               </Button>
             </div>
           </fieldset>

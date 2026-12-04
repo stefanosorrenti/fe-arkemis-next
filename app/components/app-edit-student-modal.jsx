@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -165,7 +167,7 @@ export default function AppEditStudentModal({ student, onUpdated }) {
                   </option>
                 ))}
             </select>
-            {loading && <p role="status">Caricamento educatori…</p>}
+            {loading && <AppLoading label="Caricamento educatori…" className="min-h-12" />}
             {message && <p role="alert">{message}</p>}
             {!loading && !message && total === 0 && (
               <p>Nessun educatore attivo disponibile. Rimane quello già assegnato.</p>
@@ -189,7 +191,7 @@ export default function AppEditStudentModal({ student, onUpdated }) {
               Annulla
             </DialogClose>
             <Button type="submit" disabled={saving || loading}>
-              {saving ? "Salvataggio…" : "Salva modifiche"}
+              {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : "Salva modifiche"}
             </Button>
           </div>
           </fieldset>

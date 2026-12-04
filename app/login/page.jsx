@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/app/lib/api";
@@ -63,7 +65,7 @@ export default function LoginPage() {
   }
 
   if (checkingSession) {
-    return <main className="p-8" role="status">Verifica della sessione…</main>;
+    return <main><AppLoading label="Verifica della sessione…" className="min-h-svh" /></main>;
   }
 
   return (
@@ -98,7 +100,7 @@ export default function LoginPage() {
           </div>
           {message && <p role="status" className="text-sm">{message}</p>}
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Accesso in corso…" : "Accedi"}
+            {loading ? <AppLoading label="Accesso in corso…" className="min-h-0 text-current [&_svg]:size-4" /> : "Accedi"}
           </Button>
         </form>
       </section>

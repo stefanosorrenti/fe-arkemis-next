@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -108,7 +110,7 @@ export default function AppointmentDetailPage() {
       </div>
       {roleMessage && <p role="alert">{roleMessage}</p>}
       {loading ? (
-        <p className="mt-4" role="status">Caricamento…</p>
+        <AppLoading label="Caricamento…" />
       ) : message ? (
         <p className="mt-4" role="alert">{message}</p>
       ) : appointment && (
@@ -204,7 +206,7 @@ export default function AppointmentDetailPage() {
                   <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Le presenze si salvano una sola volta e non possono essere modificate. Seleziona presente o assente per tutti i partecipanti.</p>
                   {saveMessage && <p role="alert">{saveMessage}</p>}
                   <Button type="submit" disabled={saving}>
-                    {saving ? "Salvataggio…" : "Salva presenze"}
+                    {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : "Salva presenze"}
                   </Button>
                 </div>
               )}

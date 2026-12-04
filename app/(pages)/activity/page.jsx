@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import AppActivityModal from "@/app/components/app-activity-modal";
@@ -73,7 +75,7 @@ export default function ActivityPage() {
 
       <div className="mt-4">
         {loading ? (
-          <p role="status">Caricamento…</p>
+          <AppLoading label="Caricamento…" />
         ) : message ? (
           <p role="alert">{message}</p>
         ) : activities.length === 0 ? (

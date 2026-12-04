@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -71,7 +73,7 @@ export default function AppCancelAppointmentModal({ appointment, onUpdated, disa
             Indietro
           </DialogClose>
           <Button onClick={handleCancel} disabled={saving || disabled}>
-            {saving ? "Annullamento…" : "Conferma annullamento"}
+            {saving ? <AppLoading label="Annullamento…" className="min-h-0 text-current [&_svg]:size-4" /> : "Conferma annullamento"}
           </Button>
         </div>
       </DialogContent>

@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -124,7 +126,7 @@ export default function AppNewAppointmentModal({ onCreated }) {
                   <option key={educator.id} value={educator.id}>{educator.first_name} {educator.last_name}</option>
                 ))}
               </select>
-              {educatorLoading && <p role="status">Caricamento educatori…</p>}
+              {educatorLoading && <AppLoading label="Caricamento educatori…" className="min-h-12" />}
               {educatorMessage && <p role="alert">{educatorMessage}</p>}
               {!educatorLoading && !educatorMessage && educators.length === 0 && <p>Nessun educatore attivo disponibile.</p>}
               {(educatorMessage || educators.length < educatorTotal) && (
@@ -151,7 +153,7 @@ export default function AppNewAppointmentModal({ onCreated }) {
                   </label>
                 ))}
               </div>
-              {studentLoading && <p role="status">Caricamento ragazzi…</p>}
+              {studentLoading && <AppLoading label="Caricamento ragazzi…" className="min-h-12" />}
               {studentMessage && <p role="alert">{studentMessage}</p>}
               {!studentLoading && !studentMessage && students.length === 0 && <p>Nessun ragazzo attivo disponibile.</p>}
               {(studentMessage || students.length < studentTotal) && (
@@ -164,7 +166,7 @@ export default function AppNewAppointmentModal({ onCreated }) {
             <div className="flex justify-end gap-3 border-t pt-4">
               <DialogClose render={<Button type="button" variant="outline" />}>Annulla</DialogClose>
               <Button type="submit" disabled={saving || educatorLoading || studentLoading || !educators.length || !students.length}>
-                {saving ? "Salvataggio…" : "Salva"}
+                {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : "Salva"}
               </Button>
             </div>
           </fieldset>

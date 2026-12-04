@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -71,7 +73,7 @@ export default function AppArchiveStudentModal({ student, onUpdated }) {
             Annulla
           </DialogClose>
           <Button onClick={handleArchive} disabled={saving}>
-            {saving ? "Salvataggio…" : action}
+            {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : action}
           </Button>
         </div>
       </DialogContent>

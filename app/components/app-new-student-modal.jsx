@@ -1,5 +1,7 @@
 "use client";
 
+import AppLoading from "@/app/components/app-loading";
+
 import { useState } from "react";
 import { api } from "@/app/lib/api";
 import { Button } from "@/components/ui/button";
@@ -136,7 +138,7 @@ export default function AppNewStudentModal({ onCreated }) {
                   </option>
                 ))}
               </select>
-              {loading && <p role="status">Caricamento educatori…</p>}
+              {loading && <AppLoading label="Caricamento educatori…" className="min-h-12" />}
               {message && <p role="alert">{message}</p>}
               {!loading && !message && educators.length === 0 && (
                 <p>Nessun educatore attivo disponibile.</p>
@@ -160,7 +162,7 @@ export default function AppNewStudentModal({ onCreated }) {
                 Annulla
               </DialogClose>
               <Button type="submit" disabled={saving || loading || educators.length === 0}>
-                {saving ? "Salvataggio…" : "Salva"}
+                {saving ? <AppLoading label="Salvataggio…" className="min-h-0 text-current [&_svg]:size-4" /> : "Salva"}
               </Button>
             </div>
           </fieldset>
