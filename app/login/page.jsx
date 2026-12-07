@@ -72,7 +72,7 @@ export default function LoginPage() {
     <main className="flex min-h-svh items-center justify-center p-8">
       <section className="w-full max-w-sm space-y-6" aria-labelledby="login-title">
         <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">App Title</p>
+          <p className="text-sm text-muted-foreground">Filo</p>
           <h1 id="login-title" className="text-2xl font-semibold">Accedi</h1>
         </div>
         <form method="post" className="space-y-4" onSubmit={handleSubmit} aria-busy={loading}>

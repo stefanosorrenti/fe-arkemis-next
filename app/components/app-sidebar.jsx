@@ -59,7 +59,7 @@ export default function AppSidebar() {
   return (
     <Sidebar collapsible="none" className="sticky top-0 h-svh shrink-0">
       <SidebarHeader className="p-4">
-        <span className="text-lg font-semibold">App Title</span>
+        <span className="text-lg font-semibold">Filo - Demo</span>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
